@@ -1,0 +1,34 @@
+{
+  "network_name": "attestweb_trust_mesh",
+  "protocol": "neuro-san-trust-v1",
+  "source_hocon": "attestweb_trust.network.hocon",
+  "trust_anchor": {
+    "role": "root-authority",
+    "domain": "trust.attestweb.dev",
+    "curve": "P-256",
+    "hash": "SHA-256"
+  },
+  "agents": [
+    {
+      "name": "neuro_san_orchestrator",
+      "domain": "orchestrator.attestweb.dev",
+      "max_delegation_depth": 3,
+      "allowed_scopes": ["read:crm.accounts", "read:analytics", "neurosan:crm.*"],
+      "allow_subagents": true
+    },
+    {
+      "name": "crm_specialist_tool",
+      "domain": "crm-tool.partner-mesh.io",
+      "max_delegation_depth": 2,
+      "allowed_scopes": ["read:crm.accounts", "read:analytics.summary", "neurosan:crm.lookup"],
+      "allow_subagents": true
+    },
+    {
+      "name": "browser_edge_verifier",
+      "domain": "edge-verifier.client.local",
+      "max_delegation_depth": 2,
+      "allowed_scopes": ["read:analytics.summary", "neurosan:crm.lookup"],
+      "allow_subagents": false
+    }
+  ]
+}

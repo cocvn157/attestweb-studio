@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "serviceName": "AttestWeb Studio",
+  "agentDid": "did:key:zDnaerDa55p2mR7y3h2t9uG8qN1kL4wV6xZ8cB3nM5pQ7rS9t",
+  "domain": "cocvn157.github.io",
+  "wellKnownPath": "/attestweb-studio/agent-manifest.json",
+  "trustProtocol": "attestweb-ecdsa-p256-v1",
+  "signatureAlgorithm": "ECDSA-P256-SHA256",
+  "supportedCapabilities": [
+    "verify:did:key:p256",
+    "verify:capability-chain",
+    "verify:scope-attenuation",
+    "verify:crl-bloom",
+    "compile:neurosan-hocon"
+  ],
+  "delegationPolicy": {
+    "maxDepth": 3,
+    "requireAttenuation": true,
+    "requireCrlCheck": true,
+    "allowedDomains": [
+      "trust.attestweb.dev",
+      "orchestrator.attestweb.dev",
+      "crm-tool.partner-mesh.io",
+      "edge-verifier.client.local"
+    ]
+  },
+  "neurosanNetworkRef": "attestweb_trust.network.json",
+  "crlEndpoint": "https://cocvn157.github.io/attestweb-studio/agent-manifest.json#crl"
+}
